@@ -150,7 +150,15 @@ exports.createOrder = async (req, res) => {
       deliveryCharge,
       total,
     });
-    orderCreated = true; // ekhon theke rollback hobe na
+    orderCreated = true; 
+    try {
+  await User.updateOne(
+    { _id: userId },
+    { $pull: { wishlist: { $in: orderItems.map((i) => i.product) } } }
+  );
+} catch (wishlistError) {
+  console.error("Wishlist cleanup failed:", wishlistError);
+}
   try {
       await User.updateOne(
         { _id: userId },
