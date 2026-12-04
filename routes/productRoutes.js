@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -10,18 +11,22 @@ const {
     updateProduct,
     deleteProduct,
 } = require("../controllers/productController");
+
+// Home Controller
+const { getHomeData } = require("../controllers/homeController");
+
 const { verifyToken, verifyAdmin } = require("../middleware/authMiddleware");
 
-// Public
+// Public Routes
 router.get("/", getProducts);
-
-// Fixed path gulo "/:id" er AGE thakte hobe, nahole "brands" ke id dhore nibe
+router.get("/home", getHomeData);
 router.get("/brands", getBrands);
 router.get("/category-counts", getCategoryCounts);
 
+// Dynamic Route (সব fixed route-এর পরে)
 router.get("/:id", getProductById);
 
-// Admin only
+// Admin Routes
 router.post("/", verifyToken, verifyAdmin, createProduct);
 router.put("/:id", verifyToken, verifyAdmin, updateProduct);
 router.delete("/:id", verifyToken, verifyAdmin, deleteProduct);
